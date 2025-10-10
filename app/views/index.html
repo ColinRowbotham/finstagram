@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BFCM Prep Planner</title>
+  <link rel="stylesheet" href="/stylesheets/normalize.css" />
+  <link rel="stylesheet" href="/stylesheets/lib.css" />
+  <link rel="stylesheet" href="/stylesheets/app.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>BFCM Prep Planner</h1>
+      <div class="header-actions">
+        <button id="saveBtn" class="btn">Save</button>
+        <button id="printBtn" class="btn btn-secondary">Print</button>
+        <div class="share-controls">
+          <button id="copyShareBtn" class="btn btn-secondary">Copy Share Code</button>
+          <button id="importShareBtn" class="btn btn-tertiary">Import Code</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <div class="container">
+      <button class="tab active" data-tab="business">Business</button>
+      <button class="tab" data-tab="promos">Products & Promotions</button>
+      <button class="tab" data-tab="inventory">Inventory</button>
+      <button class="tab" data-tab="campaigns">Marketing</button>
+      <button class="tab" data-tab="operations">Operations</button>
+      <button class="tab" data-tab="timeline">Timeline & Checklist</button>
+      <button class="tab" data-tab="export">Export</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Business Tab -->
+    <section id="tab-business" class="tab-panel active">
+      <h2>Business Info</h2>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="bizName">Business name</label>
+          <input id="bizName" type="text" placeholder="ACME Co." />
+        </div>
+        <div class="form-group">
+          <label for="bizWebsite">Website</label>
+          <input id="bizWebsite" type="url" placeholder="https://example.com" />
+        </div>
+        <div class="form-group">
+          <label for="contactName">Contact name</label>
+          <input id="contactName" type="text" placeholder="Jane Merchant" />
+        </div>
+        <div class="form-group">
+          <label for="contactEmail">Contact email</label>
+          <input id="contactEmail" type="email" placeholder="jane@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="bfcmDate">Black Friday date</label>
+          <input id="bfcmDate" type="date" />
+          <small>We'll build the weekend timeline from this date.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products & Promotions Tab -->
+    <section id="tab-promos" class="tab-panel">
+      <div class="panel-header">
+        <h2>Products & Promotions</h2>
+        <button id="addProductBtn" class="btn">Add Product/Promo</button>
+      </div>
+      <div class="table-wrap">
+        <table id="productsTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>SKU</th>
+              <th>Base Price</th>
+              <th>Discount (%)</th>
+              <th>Sale Price</th>
+              <th>Notes</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Inventory Tab -->
+    <section id="tab-inventory" class="tab-panel">
+      <div class="panel-header">
+        <h2>Inventory Plan</h2>
+        <button id="addInventoryBtn" class="btn">Add SKU</button>
+      </div>
+      <div class="table-wrap">
+        <table id="inventoryTable">
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Description</th>
+              <th>On Hand</th>
+              <th>Target</th>
+              <th>Supplier ETA</th>
+              <th>Notes</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Marketing Tab -->
+    <section id="tab-campaigns" class="tab-panel">
+      <div class="panel-header">
+        <h2>Marketing Campaigns</h2>
+        <button id="addCampaignBtn" class="btn">Add Campaign</button>
+      </div>
+      <div class="table-wrap">
+        <table id="campaignsTable">
+          <thead>
+            <tr>
+              <th>Channel</th>
+              <th>Name</th>
+              <th>Start</th>
+              <th>End</th>
+              <th>Budget</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Operations Tab -->
+    <section id="tab-operations" class="tab-panel">
+      <h2>Operations</h2>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="shipCutoff">Shipping cutoff date</label>
+          <input id="shipCutoff" type="date" />
+        </div>
+        <div class="form-group">
+          <label for="returnPolicy">Return policy notes</label>
+          <input id="returnPolicy" type="text" placeholder="Extended returns until Jan 15" />
+        </div>
+        <div class="form-group span-2">
+          <label for="staffing">Staffing & fulfillment plan</label>
+          <textarea id="staffing" rows="4" placeholder="Shifts, training, surge plan"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline & Checklist Tab -->
+    <section id="tab-timeline" class="tab-panel">
+      <div class="panel-header">
+        <h2>Timeline & Checklist</h2>
+        <div class="panel-actions">
+          <button id="regenTimelineBtn" class="btn btn-secondary">Regenerate from BFCM date</button>
+          <button id="exportIcsBtn" class="btn btn-tertiary">Export ICS</button>
+        </div>
+      </div>
+      <ul id="checklist" class="checklist"></ul>
+    </section>
+
+    <!-- Export Tab -->
+    <section id="tab-export" class="tab-panel">
+      <h2>Export</h2>
+      <div class="export-actions">
+        <button id="exportJsonBtn" class="btn">Download JSON</button>
+        <button id="exportProductsCsvBtn" class="btn btn-secondary">Products CSV</button>
+        <button id="exportCampaignsCsvBtn" class="btn btn-secondary">Campaigns CSV</button>
+      </div>
+      <div class="import-share" hidden>
+        <label for="shareCode">Paste share code</label>
+        <textarea id="shareCode" rows="4" placeholder="Paste code here"></textarea>
+        <div>
+          <button id="applyShareBtn" class="btn">Apply</button>
+          <button id="cancelShareBtn" class="btn btn-tertiary">Cancel</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <small>All data is stored locally in your browser.</small>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
