@@ -1,0 +1,96 @@
+<h2>Create BFCM Preparation Plan</h2>
+
+<% if @prep && @prep.errors && @prep.errors.any? %>
+  <div class="error">
+    <strong>There were problems with your submission:</strong>
+    <ul>
+      <% @prep.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<form action="/preps" method="post" class="form-grid">
+  <fieldset>
+    <legend>Merchant</legend>
+    <label>
+      Merchant name
+      <input type="text" name="merchant_name" value="<%= @prep&.merchant_name %>" required>
+    </label>
+    <label>
+      Email
+      <input type="email" name="email" value="<%= @prep&.email %>" required>
+    </label>
+    <label>
+      Store URL
+      <input type="url" name="store_url" value="<%= @prep&.store_url %>" placeholder="https://yourstore.com">
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Traffic & Conversion</legend>
+    <label>
+      Traffic baseline per day
+      <input type="number" name="traffic_baseline_per_day" min="0" step="1" value="<%= @prep&.traffic_baseline_per_day %>">
+    </label>
+    <label>
+      Expected traffic multiplier
+      <input type="number" name="expected_traffic_multiplier" min="0" step="0.01" value="<%= @prep&.expected_traffic_multiplier || 2.0 %>">
+    </label>
+    <label>
+      Conversion rate (0-1)
+      <input type="number" name="conversion_rate" min="0" max="1" step="0.0001" value="<%= @prep&.conversion_rate || 0.03 %>">
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Operations</legend>
+    <label>
+      Inventory on hand (units)
+      <input type="number" name="inventory_on_hand" min="0" step="1" value="<%= @prep&.inventory_on_hand %>">
+    </label>
+    <label>
+      Fulfillment capacity per day (orders)
+      <input type="number" name="fulfillment_capacity_per_day" min="0" step="1" value="<%= @prep&.fulfillment_capacity_per_day %>">
+    </label>
+    <label>
+      Average order value
+      <input type="number" name="avg_order_value" min="0" step="0.01" value="<%= @prep&.avg_order_value %>">
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Promotion</legend>
+    <label>
+      Discount strategy
+      <select name="discount_strategy">
+        <option value="">-- Select --</option>
+        <option <%= 'selected' if @prep&.discount_strategy == 'None' %>>None</option>
+        <option <%= 'selected' if @prep&.discount_strategy == 'Sitewide % Off' %>>Sitewide % Off</option>
+        <option <%= 'selected' if @prep&.discount_strategy == 'Tiered Discounts' %>>Tiered Discounts</option>
+        <option <%= 'selected' if @prep&.discount_strategy == 'BOGO' %>>BOGO</option>
+      </select>
+    </label>
+    <label>
+      Start date
+      <input type="date" name="start_date" value="<%= @prep&.start_date %>">
+    </label>
+    <label>
+      End date
+      <input type="date" name="end_date" value="<%= @prep&.end_date %>">
+    </label>
+    <label>
+      Marketing channels (comma-separated)
+      <textarea name="marketing_channels" rows="2" placeholder="Email, SMS, Paid Social, Influencers"><%= @prep&.marketing_channels %></textarea>
+    </label>
+    <label>
+      Risks / notes
+      <textarea name="risk_notes" rows="3"><%= @prep&.risk_notes %></textarea>
+    </label>
+  </fieldset>
+
+  <div class="form-actions">
+    <button type="submit" class="button">Create Plan</button>
+  </div>
+</form>
