@@ -1,0 +1,97 @@
+<section class="hero">
+  <h1>Prepare your store for BFCM</h1>
+  <p class="lead">A practical, opinionated playbook and checklist spanning tech, marketing, and operations.</p>
+  <div class="progress">
+    <div id="progress-bar" class="progress__bar" style="width: 0%"></div>
+  </div>
+  <p id="progress-text" class="progress__text">0 of 0 tasks completed</p>
+</section>
+
+<section id="timeline" class="card">
+  <h2>Timeline</h2>
+  <ol class="timeline">
+    <li><strong>8–12 weeks out</strong>: lock offers, forecast inventory, align teams.</li>
+    <li><strong>6–8 weeks out</strong>: implement tracking, QA checkout, finalize creatives.</li>
+    <li><strong>3–4 weeks out</strong>: enable queuing/CC rate limits, seed email/SMS lists.</li>
+    <li><strong>1–2 weeks out</strong>: freeze code, run load test, brief support, soft launch.</li>
+    <li><strong>Event week</strong>: activate promos, monitor, deploy hotfixes only.</li>
+    <li><strong>Post-BFCM</strong>: analyze results, restock, retention campaigns, retro.</li>
+  </ol>
+</section>
+
+<section id="technical" class="card">
+  <h2>Technical readiness</h2>
+  <ul class="checklist">
+    <li><label><input type="checkbox" data-check-id="tech-cdn" /> CDN and caching tuned for static assets</label></li>
+    <li><label><input type="checkbox" data-check-id="tech-queue" /> Traffic queue or waiting room ready</label></li>
+    <li><label><input type="checkbox" data-check-id="tech-ratelimit" /> API and checkout rate limiting configured</label></li>
+    <li><label><input type="checkbox" data-check-id="tech-loadtest" /> Load test to 2× expected peak RPS</label></li>
+    <li><label><input type="checkbox" data-check-id="tech-observability" /> Dashboards and alerts for core KPIs (CPU, errors, aOV, conv)</label></li>
+    <li><label><input type="checkbox" data-check-id="tech-failover" /> Database backups and failover tested</label></li>
+    <li><label><input type="checkbox" data-check-id="tech-payments" /> Payment providers redundancy validated</label></li>
+    <li><label><input type="checkbox" data-check-id="tech-freeze" /> Code freeze policy defined and enforced</label></li>
+  </ul>
+</section>
+
+<section id="storefront" class="card">
+  <h2>Storefront & UX</h2>
+  <ul class="checklist">
+    <li><label><input type="checkbox" data-check-id="ux-speed" /> Lighthouse performance score ≥ 90 on key pages</label></li>
+    <li><label><input type="checkbox" data-check-id="ux-mobile" /> Mobile-first layouts QA’d across top devices</label></li>
+    <li><label><input type="checkbox" data-check-id="ux-checkout" /> Frictionless checkout (autofill, express pay, guest)</label></li>
+    <li><label><input type="checkbox" data-check-id="ux-accessibility" /> WCAG AA: color contrast, focus states, labels</label></li>
+    <li><label><input type="checkbox" data-check-id="ux-search" /> Search, filters, and sort tuned for promos</label></li>
+  </ul>
+</section>
+
+<section id="marketing" class="card">
+  <h2>Marketing</h2>
+  <ul class="checklist">
+    <li><label><input type="checkbox" data-check-id="mkt-offers" /> Offer strategy set (sitewide vs category, bundles)</label></li>
+    <li><label><input type="checkbox" data-check-id="mkt-calendar" /> Calendar across email, SMS, paid, affiliates</label></li>
+    <li><label><input type="checkbox" data-check-id="mkt-creative" /> Creative variants for hero, ads, UGC</label></li>
+    <li><label><input type="checkbox" data-check-id="mkt-landing" /> Dedicated landing pages with clear CTAs</label></li>
+    <li><label><input type="checkbox" data-check-id="mkt-segmentation" /> Segmentation for VIPs, lapsed, first-time buyers</label></li>
+    <li><label><input type="checkbox" data-check-id="mkt-compliance" /> Compliance checks (TCPA, CAN-SPAM, GDPR)</label></li>
+  </ul>
+</section>
+
+<section id="operations" class="card">
+  <h2>Operations & fulfillment</h2>
+  <ul class="checklist">
+    <li><label><input type="checkbox" data-check-id="ops-forecast" /> Demand forecast and inventory allocation</label></li>
+    <li><label><input type="checkbox" data-check-id="ops-sla" /> 3PL capacity confirmed, SLAs documented</label></li>
+    <li><label><input type="checkbox" data-check-id="ops-packaging" /> Packaging and inserts prepared</label></li>
+    <li><label><input type="checkbox" data-check-id="ops-returns" /> Returns flow tested; RMA policy clear</label></li>
+    <li><label><input type="checkbox" data-check-id="ops-fraud" /> Fraud rules tuned; manual review staffed</label></li>
+  </ul>
+</section>
+
+<section id="support" class="card">
+  <h2>Customer support</h2>
+  <ul class="checklist">
+    <li><label><input type="checkbox" data-check-id="cs-macros" /> Help center updated; macros for common issues</label></li>
+    <li><label><input type="checkbox" data-check-id="cs-staffing" /> Staffing schedule and on-call rotation set</label></li>
+    <li><label><input type="checkbox" data-check-id="cs-status" /> Public status page and comms plan</label></li>
+  </ul>
+</section>
+
+<section id="analytics" class="card">
+  <h2>Analytics & measurement</h2>
+  <ul class="checklist">
+    <li><label><input type="checkbox" data-check-id="ana-pixels" /> Pixels and server-side events verified</label></li>
+    <li><label><input type="checkbox" data-check-id="ana-kpis" /> KPIs defined: sessions, CR, AOV, CAC, ROAS, LTV</label></li>
+    <li><label><input type="checkbox" data-check-id="ana-dash" /> Live dashboards for traffic, sales, errors</label></li>
+    <li><label><input type="checkbox" data-check-id="ana-postmortem" /> Post-BFCM retro template prepared</label></li>
+  </ul>
+</section>
+
+<section id="resources" class="card">
+  <h2>Resources</h2>
+  <ul>
+    <li>Load testing tools: k6, Artillery</li>
+    <li>Monitoring: Datadog, Grafana, Sentry</li>
+    <li>Optimization: PageSpeed Insights, Lighthouse CI</li>
+    <li>Compliance: GDPR, CCPA, CAN-SPAM, TCPA</li>
+  </ul>
+</section>

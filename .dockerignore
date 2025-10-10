@@ -1,0 +1,8 @@
+tmp
+log
+.git
+.gitignore
+node_modules
+**/*.sqlite3
+.bundle
+vendor/bundle
