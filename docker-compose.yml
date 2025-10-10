@@ -1,0 +1,11 @@
+version: "3.8"
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      RACK_ENV: development
+    volumes:
+      - .:/app
+    command: ["bundle", "exec", "puma", "-p", "3000", "-e", "development", "-w", "1", "-t", "5:5"]

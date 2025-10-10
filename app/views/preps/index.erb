@@ -1,0 +1,31 @@
+<h2>All BFCM Plans</h2>
+<p><a class="button" href="/preps/new">Create new plan</a></p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Merchant</th>
+      <th>Created</th>
+      <th>Dates</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @preps.each do |p| %>
+      <tr>
+        <td><%= p.merchant_name %></td>
+        <td><%= p.created_at.strftime('%Y-%m-%d') %></td>
+        <td>
+          <% if p.start_date && p.end_date %>
+            <%= p.start_date %> → <%= p.end_date %>
+          <% else %>
+            —
+          <% end %>
+        </td>
+        <td>
+          <a href="/preps/<%= p.id %>" class="button small">View</a>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

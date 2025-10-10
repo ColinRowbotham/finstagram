@@ -1,0 +1,47 @@
+<h2>BFCM Plan for <%= @prep.merchant_name %></h2>
+
+<div class="card">
+  <h3>Overview</h3>
+  <ul class="key-metrics">
+    <li><strong>Expected daily traffic</strong>: <%= number_with_delimiter(@prep.expected_daily_traffic) || '—' %></li>
+    <li><strong>Expected daily orders</strong>: <%= number_with_delimiter(@prep.expected_daily_orders, 2) || '—' %></li>
+    <li><strong>Expected daily revenue</strong>: <%= number_to_currency(@prep.expected_daily_revenue) || '—' %></li>
+    <li><strong>Inventory days of cover</strong>: <%= number_with_delimiter(@prep.inventory_days_of_cover, 2) || '—' %></li>
+    <li><strong>Fulfillment capacity sufficient?</strong>: <%= @prep.fulfillment_capacity_sufficient?.nil? ? '—' : (@prep.fulfillment_capacity_sufficient? ? 'Yes' : 'No') %></li>
+  </ul>
+
+  <% if @warnings.any? %>
+    <div class="warning">
+      <strong>Warnings:</strong>
+      <ul>
+        <% @warnings.each do |w| %>
+          <li><%= w %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+</div>
+
+<div class="grid">
+  <div>
+    <h3>Campaign</h3>
+    <p><strong>Dates</strong>:
+      <% if @prep.start_date && @prep.end_date %>
+        <%= @prep.start_date %> → <%= @prep.end_date %> (<%= @prep.sale_duration_days %> days)
+      <% else %>—<% end %>
+    </p>
+    <p><strong>Discount strategy</strong>: <%= @prep.discount_strategy.presence || '—' %></p>
+    <p><strong>Marketing channels</strong>: <%= (@prep.marketing_channels_array.presence || ['—']).join(', ') %></p>
+  </div>
+  <div>
+    <h3>Ops</h3>
+    <p><strong>Inventory on hand</strong>: <%= number_with_delimiter(@prep.inventory_on_hand) || '—' %></p>
+    <p><strong>Fulfillment capacity/day</strong>: <%= number_with_delimiter(@prep.fulfillment_capacity_per_day) || '—' %></p>
+    <p><strong>Avg order value</strong>: <%= number_to_currency(@prep.avg_order_value) || '—' %></p>
+  </div>
+</div>
+
+<div class="form-actions">
+  <a href="/preps" class="button">Back to all plans</a>
+  <a href="/preps/<%= @prep.id %>.json" class="button">Export JSON</a>
+</div>
