@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>BFCM Merchant Playbook</title>
+    <link rel="stylesheet" href="/stylesheets/normalize.css" />
+    <link rel="stylesheet" href="/stylesheets/lib.css" />
+    <link rel="stylesheet" href="/stylesheets/app.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">BFCM Merchant Playbook</a>
+        <nav class="nav">
+          <a href="#timeline">Timeline</a>
+          <a href="#technical">Technical</a>
+          <a href="#storefront">Storefront</a>
+          <a href="#marketing">Marketing</a>
+          <a href="#operations">Operations</a>
+          <a href="#support">Support</a>
+          <a href="#analytics">Analytics</a>
+          <a href="#resources">Resources</a>
+        </nav>
+        <div class="header-actions">
+          <button id="reset-checklist" class="button button--ghost" title="Reset all checklist items">Reset</button>
+          <button id="export-checklist" class="button" title="Copy your plan to clipboard">Export</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <%= yield %>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Built for merchants preparing for Black Friday / Cyber Monday.</p>
+      </div>
+    </footer>
+
+    <script defer src="/javascripts/app.js"></script>
+  </body>
+</html>
