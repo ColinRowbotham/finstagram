@@ -1,0 +1,37 @@
+<section class="page-header">
+  <h1>Contact & Enrollment</h1>
+  <p>Questions or ready to join? Send us a message and we’ll get back to you.</p>
+</section>
+
+<% if @errors && @errors.any? %>
+  <div class="alert" role="alert">
+    <p><strong>Please fix the following:</strong></p>
+    <ul>
+      <% @errors.each do |e| %>
+        <li><%= e %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<form class="form" method="post" action="/contact" novalidate>
+  <div class="form-row">
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" placeholder="Your full name" value="<%= h(@prefill && @prefill[:name]) %>" required>
+  </div>
+  <div class="form-row">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" placeholder="you@example.com" value="<%= h(@prefill && @prefill[:email]) %>" required>
+  </div>
+  <div class="form-row">
+    <label for="phone">Phone (optional)</label>
+    <input id="phone" name="phone" type="text" placeholder="(555) 555‑5555" value="<%= h(@prefill && @prefill[:phone]) %>">
+  </div>
+  <div class="form-row">
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="5" placeholder="Tell us about the dancer—age, experience, interests…" required><%= h(@prefill && @prefill[:message]) %></textarea>
+  </div>
+  <div class="form-actions">
+    <button class="button primary" type="submit">Send</button>
+  </div>
+</form>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ivy's Dance Studio<% if @page_title && @page_title != 'Home' %> · <%= @page_title %><% end %></title>
+    <meta name="description" content="Ivy's Dance Studio – Dance classes for all ages and levels: Ballet, Jazz, Hip-Hop, Contemporary, Tap, and more in a friendly, inspiring space.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/stylesheets/normalize.css">
+    <link rel="stylesheet" href="/stylesheets/lib.css">
+    <link rel="stylesheet" href="/stylesheets/app.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">Ivy's Dance Studio</a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/" class="nav-link <%= nav_class('/') %>" <%= nav_class('/') ? 'aria-current="page"' : '' %>>Home</a>
+          <a href="/classes" class="nav-link <%= nav_class('/classes') %>" <%= nav_class('/classes') ? 'aria-current="page"' : '' %>>Classes</a>
+          <a href="/schedule" class="nav-link <%= nav_class('/schedule') %>" <%= nav_class('/schedule') ? 'aria-current="page"' : '' %>>Schedule</a>
+          <a href="/instructors" class="nav-link <%= nav_class('/instructors') %>" <%= nav_class('/instructors') ? 'aria-current="page"' : '' %>>Instructors</a>
+          <a href="/gallery" class="nav-link <%= nav_class('/gallery') %>" <%= nav_class('/gallery') ? 'aria-current="page"' : '' %>>Gallery</a>
+          <a href="/contact" class="nav-link cta <%= nav_class('/contact') %>" <%= nav_class('/contact') ? 'aria-current="page"' : '' %>>Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <div class="container">
+        <%= yield %>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <%= Time.now.year %> Ivy's Dance Studio · All rights reserved.</p>
+        <p class="footer-links">
+          <a href="/classes">Classes</a>
+          <a href="/schedule">Schedule</a>
+          <a href="/contact">Enroll</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+  </html>
