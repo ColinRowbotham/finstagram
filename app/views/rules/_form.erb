@@ -1,0 +1,51 @@
+<form method="POST" action="<%= @rule.new_record? ? '/rules' : "/rules/#{@rule.id}" %>">
+  <p>
+    <label>Name<br>
+      <input type="text" name="name" value="<%= h @rule.name.to_s %>">
+    </label>
+  </p>
+
+  <p>
+    <label>Match Type<br>
+      <select name="match_type">
+        <% [
+          ['Subject contains','subject_contains'],
+          ['Body contains','body_contains'],
+          ['From equals','from_equals'],
+          ['To equals','to_equals']
+        ].each do |label, value| %>
+          <option value="<%= value %>" <%= 'selected' if @rule.match_type == value %>><%= label %></option>
+        <% end %>
+      </select>
+    </label>
+  </p>
+
+  <p>
+    <label>Match Value<br>
+      <input type="text" name="match_value" value="<%= h @rule.match_value.to_s %>">
+    </label>
+  </p>
+
+  <p>
+    <label>Response Subject<br>
+      <input type="text" name="response_subject" value="<%= h @rule.response_subject.to_s %>">
+    </label>
+  </p>
+
+  <p>
+    <label>Response Body<br>
+      <textarea name="response_body" rows="6"><%= h @rule.response_body.to_s %></textarea>
+    </label>
+  </p>
+
+  <p>
+    <label>
+      <input type="checkbox" name="enabled" <%= 'checked' if @rule.enabled != false %>> Enabled
+    </label>
+  </p>
+
+  <p>
+    <button type="submit">Save</button>
+    <a href="/rules">Cancel</a>
+  </p>
+</form>

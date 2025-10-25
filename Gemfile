@@ -9,6 +9,9 @@ gem 'sinatra'
 gem 'sinatra-contrib'
 gem 'sinatra-activerecord'
 
+# Email handling and SMTP delivery
+gem 'mail', '~> 2.8'
+
 gem 'puma'
 gem 'tux'
 

@@ -1,0 +1,31 @@
+<h2>Rules</h2>
+<p><a class="button" href="/rules/new">New Rule</a></p>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Match</th>
+      <th>Value</th>
+      <th>Respond with</th>
+      <th>Enabled</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @rules.each do |r| %>
+      <tr>
+        <td><%= h r.name %></td>
+        <td><%= h r.match_type %></td>
+        <td><%= h r.match_value %></td>
+        <td><%= h r.response_subject %></td>
+        <td><%= r.enabled ? 'Yes' : 'No' %></td>
+        <td>
+          <a href="/rules/<%= r.id %>/edit">Edit</a>
+          <form method="POST" action="/rules/<%= r.id %>/delete" style="display:inline" onsubmit="return confirm('Delete this rule?')">
+            <button type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
