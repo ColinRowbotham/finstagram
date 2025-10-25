@@ -7,6 +7,7 @@ require 'active_support/all'
 require 'sinatra'
 require 'sinatra/activerecord'
 require 'sinatra/contrib/all' # Requires cookies, among other things
+require 'mail'
 
 require 'pry'
 
@@ -27,5 +28,8 @@ end
 # Set up the database and models
 require APP_ROOT.join('config', 'database')
 
-# Load the routes / actions
+# Initialize Mail (SMTP settings via ENV, see app/mail_initializer.rb)
+require APP_ROOT.join('app', 'mail_initializer')
+
+# Load the routes / actions (after initializers)
 require APP_ROOT.join('app', 'actions')

@@ -20,3 +20,11 @@ desc 'Retrieves the current schema version number'
 task "db:version" do
   puts "Current version: #{ActiveRecord::Migrator.current_version}"
 end
+
+namespace :email do
+  desc 'Poll IMAP and send automated replies'
+  task :poll_and_respond do
+    require APP_ROOT.join('app', 'services', 'email_responder')
+    EmailResponder.new.poll_and_respond
+  end
+end
