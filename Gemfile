@@ -9,6 +9,8 @@ gem 'sinatra'
 gem 'sinatra-contrib'
 gem 'sinatra-activerecord'
 
+gem 'mail', '~> 2.8'
+
 gem 'puma'
 gem 'tux'
 
