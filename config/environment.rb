@@ -9,6 +9,7 @@ require 'sinatra/activerecord'
 require 'sinatra/contrib/all' # Requires cookies, among other things
 
 require 'pry'
+require 'mail'
 
 APP_ROOT = Pathname.new(File.expand_path('../../', __FILE__))
 APP_NAME = APP_ROOT.basename.to_s
@@ -26,6 +27,11 @@ end
 
 # Set up the database and models
 require APP_ROOT.join('config', 'database')
+
+# Autoload services
+Dir[APP_ROOT.join('app', 'services', '*.rb')].each do |service_file|
+  require service_file
+end
 
 # Load the routes / actions
 require APP_ROOT.join('app', 'actions')
